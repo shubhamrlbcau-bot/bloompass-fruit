@@ -1,0 +1,129 @@
+html,body{margin:0;background:#f4f6f1}#fruit-app{padding-bottom:1.5rem}
+#fruit-app{font:16px/1.48 "Segoe UI",system-ui,-apple-system,sans-serif;--ink:#163d30;--green:#16593f;--light:#edf3ed;--muted:#5c7068;--line:#dbe4dc;color:var(--ink);background:#f4f6f1;min-height:0;text-align:left;position:relative;color-scheme:light;container-type:inline-size}
+#fruit-app *{box-sizing:border-box}
+#fruit-app [hidden]{display:none!important}
+#fruit-app .shell{width:min(1080px,93%);margin:auto}
+#fruit-app header{border-bottom:1px solid var(--line);background:white}
+#fruit-app :is(.nav,.line,nav,.logo,button,.classic,.intro,.actions,.toolbar,.seg,.big,.selection,.edits,.caption,.export,#scrub,#zoomTools){display:flex;align-items:center;gap:10px}
+#fruit-app :is(.intro,.line,.toolbar,.nav,.caption,.edits){justify-content:space-between}
+#fruit-app .nav{height:72px}
+#fruit-app .logo{font-size:1.43rem;letter-spacing:-.85px;font-weight:730;gap:8px}
+#fruit-app .logo span{font-weight:480;color:#47755c;letter-spacing:-.7px;margin-left:-2px}
+#fruit-app .mark{width:39px;height:39px;margin-right:2px}
+#fruit-app :is(button,select){cursor:pointer;line-height:1.3;font-family:inherit;font-size:.9rem;letter-spacing:0;font-weight:580;background:white;color:var(--ink);border:1px solid #d1dcd3;border-radius:10px;min-height:41px;min-width:0;box-shadow:none;padding:10px 15px;margin:0;justify-content:center;gap:8px;transition:background .16s,border-color .16s;white-space:nowrap;text-transform:none}
+#fruit-app button:enabled:hover{background:#edf3ed;border-color:#a8beb1}
+#fruit-app button:disabled{cursor:default;opacity:.42}
+#fruit-app :is(button,select,input,a):focus-visible{outline:3px solid #d6a22a;outline-offset:3px}
+#fruit-app button.primary{color:#fff;background:#13593e;border-color:#13593e}
+#fruit-app button.primary:enabled:hover{background:#093e2a}
+#fruit-app .icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#fruit-app :is(.link,.classic){font-size:.9rem;color:var(--green);padding:6px 0;min-height:30px;cursor:pointer;background:transparent;border:0;text-decoration:none;font-weight:560}
+#fruit-app :is(.link:enabled,.classic):hover{text-decoration:underline;text-underline-offset:4px;background:transparent}
+#fruit-app nav{gap:22px}
+#fruit-app .classic{border-right:1px solid var(--line);padding-right:22px}
+#fruit-app .intro{padding:29px 0 23px;align-items:center}
+#fruit-app :is(h1,h2,h3,p){margin:0;color:inherit}
+#fruit-app h1{font:normal clamp(2.2rem,4.2cqw,3rem)/1.08 Georgia,serif;letter-spacing:-.04em}
+#fruit-app h2{font-size:1.19rem;font-weight:660;letter-spacing:-.45px}
+#fruit-app h3{font-size:1.04rem;margin-top:20px}
+#fruit-app .intro p{color:#496256;margin-top:7px}
+#fruit-app .intro button{min-height:46px;padding-inline:19px;font-size:.96rem}
+#fruit-app .grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(340px,1fr);gap:22px;padding-bottom:24px;align-items:start}
+#fruit-app .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px 23px;box-shadow:0 2px 5px #152a2010}
+#fruit-app .workspace{padding:15px}
+#fruit-app .toolbar{padding-bottom:13px;flex-wrap:wrap;gap:8px}
+#fruit-app .seg{background:#eef2ee;padding:4px;border-radius:10px;gap:2px}
+#fruit-app .seg button{background:transparent;flex:1;min-height:34px;padding:6px 14px;color:#526858;border-radius:7px;border:none}
+#fruit-app .seg button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 4px #183d3026}
+#fruit-app :is(button.square,button.light){padding:6px 10px;min-height:37px}
+#fruit-app button.square{width:37px;padding:5px}
+#fruit-app :is(#add[aria-pressed=true],#visibility[aria-pressed=false]){color:#fff;background:#1e684b}
+#fruit-app .toolbar .actions{gap:7px}
+#fruit-app #stage{background:#e8eee7;position:relative;display:flex;align-items:center;justify-content:center;min-height:260px;border-radius:10px;overflow:hidden}
+#fruit-app #scene{display:block;width:100%;height:clamp(400px,54cqw,595px);cursor:pointer;touch-action:pan-y}
+#fruit-app #stage.zoomed #scene{cursor:grab;touch-action:none}
+#fruit-app #stage.adding #scene{cursor:crosshair}
+#fruit-app #stage.drag{outline:3px dashed #1c805b;outline-offset:-4px}
+#fruit-app #empty{display:grid;justify-items:center;align-content:center;text-align:center;padding:35px 22px;gap:11px;min-height:415px}
+#fruit-app #empty p{max-width:320px;margin-bottom:8px}
+#fruit-app #empty svg{width:38px;height:38px}
+#fruit-app #wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:#0c241fa8;color:white}
+#fruit-app progress{accent-color:#a6db68;width:57%}
+#fruit-app #zoomTools{position:absolute;right:12px;bottom:12px;padding:2px;gap:0;background:#fffffff5;border-radius:9px;box-shadow:0 1px 6px #0c241f25}
+#fruit-app #zoomTools button{background:none;min-height:30px;min-width:31px;padding:2px 5px;border:none;font-size:1.12rem}
+#fruit-app #zoomTools #fit{font-size:.85rem;min-width:53px}
+#fruit-app #zoomTools button:hover{background:#e2ebe1}
+#fruit-app .caption{padding:12px 2px 0;color:var(--muted);font-size:.86rem;line-height:1.4}
+#fruit-app #filename{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0;font-weight:570;color:var(--ink)}
+#fruit-app #resolution{margin-left:auto;white-space:nowrap}
+
+#fruit-app #scrub{margin:12px 0 0}
+#fruit-app #scrub button{min-height:33px;padding:6px 11px}
+#fruit-app #seconds,#fruit-app #cutValue{white-space:nowrap;font-variant-numeric:tabular-nums}
+#fruit-app input[type=range]{accent-color:var(--green);width:100%;min-width:45px}
+#fruit-app .fine{font-size:.88rem;line-height:1.48;color:var(--muted)}
+#fruit-app .hint{margin:12px 4px}
+#fruit-app aside{display:grid;gap:16px}
+#fruit-app .badge{font-size:.8rem;font-weight:580;color:#276147;background:#e7f3e9;padding:5px 10px;border-radius:20px}
+#fruit-app .big{margin:12px 0 15px;gap:12px;align-items:baseline}
+#fruit-app .big strong{font:500 3.5rem/1.12 Georgia,serif;letter-spacing:-2px}
+#fruit-app .big span{color:var(--muted)}
+#fruit-app .bar{display:flex;height:8px;overflow:hidden;background:#e9eeea;border-radius:8px;margin-bottom:13px}
+#fruit-app #greenBar{background:#83b657}
+#fruit-app #redBar{background:#ef694b}
+#fruit-app .count{justify-content:start;min-height:50px;font-weight:570;gap:11px}
+#fruit-app .count+.count{border-top:1px solid #e8eee8}
+#fruit-app .count svg{width:33px;height:33px}
+#fruit-app .count strong{margin-left:auto;font-size:1.25rem;font-weight:650}
+#fruit-app .counts .fine{margin-top:6px}
+#fruit-app .selection{margin:16px 0 13px;gap:14px}
+#fruit-app #detail{width:78px;height:78px;border-radius:11px;background:var(--light)}
+#fruit-app .selectionBody{flex:1;min-width:0}
+#fruit-app #score{margin-top:6px;font-variant-numeric:tabular-nums}
+#fruit-app .selectWrap{position:relative;flex:1;min-width:0}
+#fruit-app .selectWrap:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;position:absolute;right:16px;top:calc(50% - 6px);transform:rotate(45deg);pointer-events:none}
+#fruit-app select{width:100%;appearance:none;padding:9px 34px 9px 12px;text-overflow:ellipsis}
+#fruit-app .edits .seg{flex:1}
+#fruit-app .edits .seg button{padding-inline:8px;gap:6px}
+#fruit-app .edits i{width:10px;height:10px;border-radius:50%;background:#75a848}
+#fruit-app #red i{background:#ef6442}
+#fruit-app #none,#fruit-app #editSummary:not(:empty){margin-top:12px}
+#fruit-app .export{align-items:stretch}
+#fruit-app .export :is(select,button){height:46px}
+#fruit-app .export button{flex:1}
+#fruit-app #privacy{text-align:center;margin-top:-4px}
+#fruit-app #notice{padding:12px 15px;margin-bottom:12px;background:#fff2d9;border:1px solid #e3cca2;border-radius:10px;color:#6b4711}
+#fruit-app dialog{position:fixed;inset:0;margin:auto;border:1px solid var(--line);border-radius:17px;box-shadow:0 14px 60px #03201640;background:white;color:var(--ink);width:min(94%,520px);max-height:85vh;overflow:auto;padding:24px}
+#fruit-app dialog::backdrop{background:#0e2e2366}
+#fruit-app dialog p,#fruit-app dialog li{margin:10px 0 13px;color:#40594f}
+#fruit-app dialog a{color:var(--green)}
+#fruit-app dialog ol{padding-left:22px}
+@container (max-width:920px){#fruit-app .grid{grid-template-columns:minmax(0,1fr) 315px;gap:14px}#fruit-app aside .card{padding:16px}#fruit-app .toolbar .seg button{padding-inline:8px}#fruit-app .intro{gap:14px}#fruit-app .intro button{padding-inline:12px}#fruit-app .workspace{padding:11px}}
+@container (max-width:810px){#fruit-app .grid{grid-template-columns:100%}#fruit-app .shell{max-width:640px}#fruit-app .intro{align-items:flex-start;flex-direction:column;padding:20px 0}#fruit-app #scene{height:clamp(290px,83cqw,580px)}#fruit-app .nav{height:64px}#fruit-app .classic{display:none}#fruit-app .logo{font-size:1.25rem}#fruit-app .intro .actions{flex-direction:row-reverse}#fruit-app .toolbar{gap:6px}#fruit-app .seg button{gap:5px}#fruit-app .hint{margin:9px 3px 0}#fruit-app #resolution{display:none}}
+@container (max-width:465px){#fruit-app .seg button .icon{display:none}#fruit-app .toolbar .seg{flex:1}#fruit-app .toolbar .actions{gap:4px}#fruit-app .toolbar .seg button{padding:6px 8px}#fruit-app #add{gap:4px;padding:6px}#fruit-app .logo span{display:none}#fruit-app .intro .actions{width:100%}#fruit-app .intro button{flex:1;padding:9px}#fruit-app .mark{width:33px;height:33px}}
+
+#fruit-app .nav .classic{color:var(--muted);font-weight:400;cursor:default;text-decoration:none}
+#fruit-app .nav .classic:before{content:"";width:7px;height:7px;border-radius:50%;background:#6b9c4a}
+#fruit-app #empty{width:100%;border:1.5px dashed #afc4b1;border-radius:12px;min-height:432px;background:linear-gradient(#f8fbf6,#eef5eb)}
+#fruit-app #empty .bunch{width:215px;height:93px;margin-bottom:4px}
+#fruit-app #empty h2{font-size:1.4rem}
+#fruit-app #empty p{color:#547062}
+#fruit-app #browse{padding-inline:26px;min-height:44px}
+#fruit-app #demo{font-size:.88rem}
+#fruit-app #wait{inset:auto 10px 10px;display:flex;flex-direction:row;justify-content:space-between;align-items:center;border-radius:10px;background:#0c2e25e8;gap:10px;padding:10px 14px;font-size:.84rem}
+#fruit-app #wait .meter{flex:1;display:grid;gap:5px}
+#fruit-app #wait progress{width:100%;height:8px}
+#fruit-app #wait button{padding:6px 10px;min-height:32px;font-size:.83rem}
+#fruit-app #rateLine{padding-top:.75rem}
+#fruit-app #rate{margin-top:.4rem}
+#fruit-app footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:.84rem;color:#586f62;padding-top:16px}
+#fruit-app footer a{color:var(--green);text-decoration:none}
+#fruit-app footer a:hover{text-decoration:underline}
+#fruit-app #scene{height:clamp(370px,58vh,590px)}
+#fruit-app .intro .actions{flex-wrap:wrap}
+#fruit-app .intro p{max-width:56ch}
+#fruit-app .badge{white-space:nowrap}
+#fruit-app #stage.busy #scene{cursor:progress;touch-action:auto}
+#fruit-app #stage.busy{background:#dfe9dd}
+@container(max-width:810px){#fruit-app #scene{height:clamp(300px,80cqw,500px)}#fruit-app #empty{min-height:325px;padding:24px 12px}#fruit-app #empty .bunch{width:171px;height:73px}#fruit-app .intro .actions{flex-direction:row;gap:8px}#fruit-app .intro button{padding-inline:12px}#fruit-app .intro{gap:16px}}
+@container(max-width:490px){#fruit-app #wait{align-items:stretch;flex-direction:column}#fruit-app #wait .meter{font-size:.78rem}#fruit-app #wait button{min-height:26px}#fruit-app .intro button{font-size:.87rem;padding:8px}#fruit-app .intro button .icon{display:none}#fruit-app .card{padding:15px}#fruit-app .workspace{padding:10px}}

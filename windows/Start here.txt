@@ -1,0 +1,22 @@
+BloomPass Fruit  |  Windows GPU companion
+
+Extract this folder and double-click Start BloomPass.cmd. Keep the local
+folder beside the launcher. This uses the same environment and Hugging Face
+cache as the earlier Windows version. Stop your old BloomPass process first
+so that you only load SAM 3 once.
+
+The launcher opens the fruit website with a temporary connection to your
+computer. Use the new tab marked SAM 3 · GPU. If the browser asks for local
+network permission, the connection is to this PC. If you prefer, open the
+127.0.0.1 address printed in the window for the offline copy. Keep the window
+open during analysis. Do not share the temporary launch link.
+
+New installations require 64-bit Python 3.13 with the Windows py launcher, a
+compatible NVIDIA GPU, and approved https://huggingface.co/facebook/sam3
+access. Allow about 15 GB for downloads and setup. Enter the read token
+only at the hidden terminal prompt. SAM 3 weights are not included.
+The app creates its own environment in %LOCALAPPDATA%\BloomPass.
+
+Start with one full photo. For a video, try a continuous pass along a row.
+Use Detection to choose 5 frames per second or a quicker 2-frame scan.
+Review fruit IDs, correct the color and save the CSV before closing.

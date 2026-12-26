@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BloomPass Fruit · Tomato counter</title>
+
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Count green and red tomatoes in photos and video. Check individual fruits and export a CSV. Files stay on your device.">
+<link rel="stylesheet" href="style.css">
+</head><body>
+
+<div id="fruit-app" data-engine="browser">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="paintRed" cx=".27" cy=".33" r=".75"><stop stop-color="#ff9a6a"/><stop offset=".56" stop-color="#f36442"/><stop offset="1" stop-color="#d84428"/></radialGradient>
+ <radialGradient id="paintGreen" cx=".27" cy=".33" r=".75"><stop stop-color="#e1ed80"/><stop offset=".56" stop-color="#a7cc49"/><stop offset="1" stop-color="#6ea13f"/></radialGradient>
+ <symbol id="tomato" viewBox="0 0 60 60"><path d="M29 15C9 8 0 23 5 39c4 14 21 20 34 16C61 49 63 22 46 15c-6-3-12-2-17 0" fill="currentColor"/><path fill="#fff" opacity=".65" d="M19 22c-3-2-9 4-9 10s3 3 4-1c2-6 9-7 5-9"/><path fill="#286a42" d="M28 15 13 8c1 5 6 8 9 9L12 20c7 1 12 0 16-1l5 7 1-7c5 1 9 0 14 3l-9-6 9-7-16 5z"/><path d="M30 17Q25 6 34 3" stroke="#235534" stroke-width="3.5" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="m4 18 5-4 3 2 5-6 4 5"/></symbol>
+ <symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></symbol>
+ <symbol id="upload" viewBox="0 0 24 24"><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M12 3v12m-5-7 5-5 5 5"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12C7 2 17 2 22 12 17 22 7 22 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="undo" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M3 9h11a6 6 0 1 1 0 12h-3"/></symbol>
+ <symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2.3"/><circle cx="16" cy="17" r="2.3"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+ <symbol id="leaf" viewBox="0 0 24 24"><path d="M20 3C18 9 5 2 5 14a6 6 0 0 0 7 6c7-1 10-8 8-17Zm-4 7L3 22"/></symbol>
+</defs></svg>
+<header><div class="shell nav">
+ <div class="logo"><svg class="mark" viewBox="0 0 44 44"><rect x="1" y="1" width="42" height="42" rx="13" fill="#114a37"/><path d="M22 15C10 10 5 23 13 31c6 6 18 3 20-5 2-7-3-12-11-11" fill="#ff6747"/><path d="M22 17c-2-5-1-8 2-10m-3 9-8-4m9 4 8-4m-7 4 3 4m-5-4-4 4" stroke="#cee678" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M14 23q0-3 2-4" stroke="white" fill="none" stroke-linecap="round" stroke-width="2"/></svg>BloomPass<span>Fruit</span></div>
+ <nav><span class="classic">Files stay on your device</span>
+ <button class="link" id="help"><svg class="icon"><use href="#book"/></svg>Field guide</button></nav>
+</div></header>
+<main class="shell">
+ <div class="intro">
+ <div><h1>Tomato counter</h1><p id="introText">Count green and red tomatoes, then review the numbered boxes.</p></div>
+ <div class="actions"><button id="sam"><svg class="icon"><use href="#filter"/></svg><span id="samLabel">Use SAM 3</span></button><button class="primary" id="choose"><svg class="icon"><use href="#upload"/></svg><span id="chooseText">Open image</span></button></div>
+ </div>
+ <input id="picker" type="file" hidden accept="image/png,image/jpeg,image/webp">
+ <div id="notice" role="status" hidden></div>
+ <div class="grid">
+ <div>
+ <section class="card workspace">
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Media type"><button id="imageTab" aria-pressed="true"><svg class="icon"><use href="#photo"/></svg>Image</button><button id="videoTab" aria-pressed="false"><svg class="icon"><use href="#video"/></svg>Video</button></div>
+    <div class="actions"><button class="light" id="add" aria-pressed="false"><svg class="icon"><use href="#plus"/></svg>Add fruit</button>
+    <button class="square" id="visibility" aria-label="Hide markers" title="Hide markers" aria-pressed="true"><svg class="icon"><use href="#eye"/></svg></button>
+    <button class="square" id="undoBtn" title="Undo last edit" aria-label="Undo last edit" disabled><svg class="icon"><use href="#undo"/></svg></button>
+    </div>
+  </div>
+  <div id="stage">
+    <canvas hidden id="scene" aria-label="Full frame with numbered tomatoes"></canvas>
+    <div id="empty"><svg class="bunch" viewBox="0 0 254 108" aria-hidden="true">
+<defs>
+<linearGradient id="pink" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#ff9664"/><stop offset=".7" stop-color="#e95331"/><stop offset="1" stop-color="#cd392c"/></linearGradient>
+<linearGradient id="lime" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#dbeb90"/><stop offset="1" stop-color="#80af47"/></linearGradient>
+</defs><g fill="none" stroke="#297150" stroke-width="3.5" stroke-linecap="round"><path d="M19 47Q63 7 138 26T230 14M101 22q6 6 1 23m41-16q13 5 12 19m-89-25Q52 24 50 41"/></g>
+<g fill="#347759"><path d="M126 24Q109 -2 77 7Q96 31 126 24M172 31Q188 57 212 53Q190 25 172 31M69 22Q69 53 27 57Q33 33 69 22M197 30Q207 5 245 4Q230 30 197 30"/></g>
+<g fill="none" stroke="#adcc89" stroke-width="1.3"><path d="M120 22 87 10m114 17 32-18M65 26 36 50m142-17 26 16"/></g>
+<use href="#tomato" x="68" y="32" width="68" height="68" style="color:#99bb53"/>
+<use href="#tomato" x="113" y="24" width="86" height="86" style="color:#ef6041"/>
+<g stroke="#fff" stroke-width="3.5" opacity=".6" fill="none" stroke-linecap="round"><path d="M135 66q0-7 6-10M85 64q0-5 5-8"/></g></svg><h2 id="emptyTitle">Count tomatoes in a photo</h2><p id="emptyHelp">Drop a JPG, PNG or WebP here.</p><button class="primary" id="browse">Choose image</button>
+<button class="link" id="demo">Try a sample photo</button></div>
+    <div id="zoomTools" hidden><button aria-label="Zoom out" id="smaller">−</button><button aria-label="Fit frame" id="fit">100%</button><button aria-label="Zoom in" id="larger">+</button></div>
+    <div id="wait" hidden><div class="meter"><strong id="waiting" role="status">Finding tomatoes…</strong><progress aria-label="Analysis progress" id="progress"></progress></div><button id="stop">Stop and review</button></div>
+  </div>
+  <div id="scrub" hidden><button id="play">Play</button><input id="time" type="range" aria-label="Video sample" min="0" value="0" step="1"><output id="seconds">0.0 s</output></div>
+  <div class="caption"><span id="filename"></span><span id="resolution"></span></div>
+ </section>
+ <p class="fine hint" id="tip"></p>
+ </div>
+ <aside>
+  <section class="card counts">
+   <div class="line"><h2>Fruit counts</h2><span id="method" class="badge">Browser estimate</span></div>
+   <div class="big" aria-live="polite"><strong id="allN">—</strong><span id="unit">total fruits</span></div>
+   <div class="bar"><div id="greenBar"></div><div id="redBar"></div></div>
+   <div class="line count"><svg viewBox="0 0 60 60" style="color:#98c551"><use href="#tomato"/></svg>Green <strong id="greenN">—</strong></div>
+   <div class="line count"><svg viewBox="0 0 60 60" style="color:#ef6442"><use href="#tomato"/></svg>Red <strong id="redN">—</strong></div>
+   <p class="fine">Partially red tomatoes count as red.</p>
+  </section>
+  <section class="card inspector">
+   <div class="line"><h2>Review fruit</h2><button id="settings" class="link"><svg class="icon"><use href="#filter"/></svg>Detection</button></div>
+   <div id="selected" hidden>
+    <div class="selection"><canvas id="detail" width="176" height="176" aria-label="Selected tomato close-up"></canvas>
+    <div class="selectionBody"><div class="selectWrap"><select id="fruitID" aria-label="Select fruit by number"></select></div><div id="score" class="fine"></div></div></div>
+    <div class="edits">
+     <div class="seg" role="group" aria-label="Change fruit color"><button id="green" aria-pressed="true"><i></i>Green</button><button id="red" aria-pressed="false"><i></i>Red</button></div>
+     <button id="exclude">Exclude</button>
+    </div>
+   </div>
+   <p id="none" class="fine">Your detections will appear here.</p>
+   <p class="fine" id="editSummary"></p>
+  </section>
+  <div class="export"><div class="selectWrap"><select id="format" aria-label="CSV contents"><option value="detail">Fruit IDs</option><option value="summary">Summary</option></select></div>
+  <button id="save" class="primary"><svg class="icon"><use href="#download"/></svg>Export CSV</button></div>
+  <p id="privacy" class="fine">Your photos and video stay on this device.</p>
+ </aside>
+ </div>
+<footer><span>BloomPass Fruit · Preview</span><a href="https://github.com/shubhamrlbcau-bot/bloompass-fruit" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></footer>
+</main>
+<dialog id="dialog"><div class="line"><h2 id="dialogTitle">Field guide</h2><button class="square" id="dismiss" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></div>
+<div id="samBody" hidden>
+<div id="setup">
+<p>Browser estimates use color and shape. For the same SAM 3 model as the Windows counter, run the GPU companion on this PC.</p>
+<ol><li><a id="win" href="./BloomPass-GPU.zip" download>Download the Windows companion</a> and extract the ZIP.</li>
+<li>Open <b>Start BloomPass.cmd</b>. Keep the window open. The launcher reuses an existing BloomPass installation and cached model.</li>
+<li>Use the new tab marked <b>SAM 3 · GPU</b>. If prompted, allow this site to connect to the local service. You can also open the local address in the launcher.</li></ol>
+<p class="fine">First use requires Windows, Python 3.13, an NVIDIA GPU, and approved access to <a href="https://huggingface.co/facebook/sam3" target="_blank" rel="noopener noreferrer">SAM 3</a>. Enter a read token only in the launcher's hidden prompt. Your media stays on your computer.</p>
+</div>
+<div id="paired" hidden><p>SAM 3 runs on this PC and receives only the sampled frames. Keep the launcher open while counting.</p>
+<p>For a quick color and shape estimate, open the <a href="https://shubhamrlbcau-bot.github.io/bloompass-fruit/" target="_blank" rel="noopener noreferrer">browser version</a> in a separate tab.</p></div></div>
+<div id="helpBody">
+ <h3>One tomato, one ID</h3><p>Start with a full photo. Use the visible whole or partial tomatoes as your reference. Select a numbered box to check its close-up. Correct the color, exclude a mistake or restore a missed ID.</p>
+ <p>Choose <b>Add fruit</b>, then click the center of an unmarked fruit. In video, a manual addition appears only at that sample and adds one ID to the clip. Check for other sightings first.</p>
+ <h3>Detection limits</h3><p id="detectHelp">Check the edges of the frame and overlapping fruit.</p>
+ <h3>Green and red</h3><p id="colorHelp"></p>
+ <h3>Video counts</h3><p>Use one continuous pass. Frames sampled at your chosen rate are matched by camera movement, position and size. An ID needs two sightings. If the fruit appears red in any sighting, the whole track counts as red. Leaves, glare, hidden fruit and return passes can cause errors.</p>
+ <h3>Saving results</h3><p>Export before switching files or refreshing. Summary gives the edited counts. Fruit IDs includes excluded records and coordinates of the strongest sighting in analysis pixels. Scores rank candidates within one method and are not accuracy percentages.</p>
+</div>
+<div id="filterBody" hidden>
+ <p id="filterExplain"></p>
+ <div class="line"><label for="cutoff">Minimum score</label><output id="cutValue"></output></div>
+ <input id="cutoff" type="range" step=".01" min=".56" max=".95">
+ <div id="rateLine" hidden><label for="rate">Video sampling</label><select id="rate"><option value="5">5 frames/s · Standard</option><option value="2">2 frames/s · Quick scan</option></select><p class="fine">Quick scan checks fewer frames. Use a slow, steady pass to reduce missed or repeated fruit.</p></div>
+ <p class="fine" id="cutNote"></p>
+ <div class="line"><button id="defaults">Default</button><button class="primary" id="apply">Apply</button></div>
+</div>
+<div id="replaceBody" hidden><p id="replaceText"></p><div class="line"><button id="cancelReplace">Keep current</button><button id="replace" class="primary">Continue</button></div></div>
+</dialog>
+</div>
+<script src="tracker.js"></script>
+<script src="detector.js"></script>
+<script src="app.js"></script>
+</body></html>
